@@ -1,252 +1,78 @@
-import { Button } from "@/components/ui/button";
-import { Zap } from "lucide-react";
-import MatrixBackground from "./MatrixBackground";
-import AnimatedText from "./AnimatedText";
-import kryaLogo from "@/assets/krya-logo.png";
 import { motion } from "framer-motion";
-import RayBorder from "@/components/ui/ray-border";
+import { ArrowDownRight, ArrowUpRight, Sparkles } from "lucide-react";
+import kryaLogo from "@/assets/krya-logo.png";
 
 const Hero = () => {
-  const stats = [
-    { value: "100+", label: "Projetos entregues" },
-    { value: "50+", label: "Clientes satisfeitos" },
-    { value: "12", label: "Tipos de serviços" },
-    { value: "24h", label: "Resposta rápida" },
-  ];
-
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
-      <MatrixBackground />
+    <section id="hero" className="krya-hero relative min-h-[92vh] overflow-hidden">
+      <div className="krya-hero-grain" aria-hidden="true" />
+      <header className="krya-topbar section-container relative z-20 flex items-center justify-between py-5 sm:py-7">
+        <a href="#hero" aria-label="KRYA início" className="flex items-center gap-3">
+          <img src={kryaLogo} alt="KRYA" className="h-10 sm:h-12 w-auto object-contain" />
+          <span className="hidden sm:block text-[10px] uppercase tracking-[.34em] text-[#DF9A73]/80">Creative technology studio</span>
+        </a>
+        <nav className="hidden md:flex items-center gap-8 text-xs uppercase tracking-[.18em] text-[#F5E9E1]/65">
+          <a className="krya-nav-link" href="#servicos">Serviços</a>
+          <a className="krya-nav-link" href="/portfolio">Projetos</a>
+          <a className="krya-nav-link" href="#contato">Contato</a>
+        </nav>
+        <a href="https://wa.me/5561993086986?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20KRYA%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" className="krya-top-cta">
+          Vamos conversar <ArrowUpRight size={15} />
+        </a>
+      </header>
 
-      {/* Radial glow center - CSS only, no JS animation */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/8 rounded-full blur-[120px]" />
-      </div>
+      <div className="section-container relative z-10 grid min-h-[76vh] items-center gap-12 py-14 lg:grid-cols-[1.15fr_.85fr] lg:py-20">
+        <div className="max-w-4xl">
+          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }} className="mb-7 inline-flex items-center gap-3 text-[10px] sm:text-xs uppercase tracking-[.28em] text-[#DF9A73]">
+            <span className="h-px w-9 bg-[#B85A3A]" />
+            Estratégia, criação & tecnologia
+          </motion.div>
 
-      {/* Grid pattern overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(hsl(145_80%_42%/0.02)_1px,transparent_1px),linear-gradient(90deg,hsl(145_80%_42%/0.02)_1px,transparent_1px)] bg-[size:64px_64px]" />
-      <div className="relative z-10 section-container text-center py-12 sm:py-20 overflow-hidden">
-        {/* KRYA Logo with enhanced floating effect */}
-        <motion.div 
-          className="mb-4 sm:mb-8"
-          initial={{ opacity: 0, y: -40, scale: 0.8 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
-        >
-          <div className="relative inline-block">
-            <div className="absolute -inset-8 rounded-full bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 blur-2xl" />
-            <img 
-              src={kryaLogo} 
-              alt="KRYA - Soluções de publicidade com IA" 
-              className="h-28 sm:h-44 md:h-56 lg:h-64 w-auto mx-auto relative z-10 drop-shadow-[0_0_30px_hsl(145_80%_42%/0.25)]"
-            />
-          </div>
-        </motion.div>
+          <motion.h1 initial={{ opacity: 0, y: 35 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: .12 }} className="krya-display">
+            Ideias grandes.
+            <br />
+            <span className="krya-display-accent">Presença digital</span>
+            <br />
+            impossível de ignorar.
+          </motion.h1>
 
-        {/* Badge with scan effect */}
-        <motion.div 
-          className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-secondary/30 border border-primary/20 mb-4 sm:mb-8 glow-border scan-line-overlay"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-        >
-          <Zap className="w-4 h-4 text-primary" />
-          <span className="text-xs sm:text-sm text-muted-foreground">Transformamos Ideias em Sistemas</span>
-        </motion.div>
+          <motion.p initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8, delay: .3 }} className="mt-7 max-w-xl text-base leading-relaxed text-[#F5E9E1]/65 sm:text-lg">
+            Criamos experiências digitais, plataformas e soluções inteligentes que transformam a maneira como marcas se apresentam, conectam e crescem.
+          </motion.p>
 
-        {/* Main headline with animated letters */}
-        <h2 className="font-heading text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-4 sm:mb-6">
-          {/* Line 1 - dramatic entrance from left with glitch */}
-          <motion.span
-            className="inline-block relative overflow-visible"
-            initial={{ opacity: 0, x: -100, rotateZ: -3 }}
-            animate={{ opacity: 1, x: 0, rotateZ: 0 }}
-            transition={{ duration: 0.9, delay: 0.3, type: "spring", stiffness: 60, damping: 12 }}
-          >
-            <AnimatedText 
-              text="Pare de depender de freelancers." 
-              animation="glitch" 
-              delay={0.2}
-            />
-            {/* Animated strike-through line */}
-            <motion.span
-              className="absolute left-0 top-1/2 h-[3px] rounded-full bg-gradient-to-r from-primary via-primary to-transparent"
-              initial={{ scaleX: 0, transformOrigin: "left" }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.6, delay: 2, ease: [0.22, 1, 0.36, 1] }}
-              style={{ width: "100%" }}
-            />
-            {/* Flash effect on strike */}
-            <motion.span
-              className="absolute inset-0 bg-primary/20 rounded"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: [0, 0.4, 0] }}
-              transition={{ duration: 0.4, delay: 2 }}
-            />
-          </motion.span>
-          <br />
+          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, delay: .48 }} className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="https://wa.me/5561993086986?text=Ol%C3%A1%2C%20quero%20tirar%20uma%20ideia%20do%20papel%20com%20a%20KRYA." target="_blank" rel="noopener noreferrer" className="krya-primary-cta">
+              Começar um projeto <ArrowUpRight size={17} />
+            </a>
+            <a href="/portfolio" className="krya-secondary-cta">
+              Explorar projetos <ArrowDownRight size={17} />
+            </a>
+          </motion.div>
 
-          {/* Line 2 - explosive scale-in with neon glow */}
-          <motion.span
-            className="inline-block mt-2 relative"
-            initial={{ opacity: 0, scale: 0.3, filter: "blur(20px)", y: 40 }}
-            animate={{ opacity: 1, scale: 1, filter: "blur(0px)", y: 0 }}
-            transition={{ duration: 1.2, delay: 1, type: "spring", stiffness: 60, damping: 10 }}
-          >
-            <div className="absolute -inset-4 bg-primary/10 rounded-xl blur-xl" />
-            <span className="relative text-primary drop-shadow-[0_0_30px_hsl(145_80%_42%/0.6)]">
-              <AnimatedText 
-                text="A KRYA constrói tudo" 
-                animation="neon" 
-                delay={0.8}
-              />
-            </span>
-            <div className="absolute -bottom-1 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent" />
-          </motion.span>
-          <br />
-
-          {/* Line 3 - slide up with typewriter scan */}
-          <motion.span
-            className="inline-block mt-1"
-            initial={{ opacity: 0, y: 50, clipPath: "inset(100% 0 0 0)" }}
-            animate={{ opacity: 1, y: 0, clipPath: "inset(0% 0 0 0)" }}
-            transition={{ duration: 0.8, delay: 1.6, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <AnimatedText 
-              text="que seu negócio precisa." 
-              animation="cyber" 
-              delay={1.4}
-            />
-          </motion.span>
-        </h2>
-
-        {/* Subheadline - cascading word reveal */}
-        <motion.div 
-          className="text-sm sm:text-base md:text-xl text-muted-foreground max-w-3xl mx-auto mb-6 sm:mb-10 leading-relaxed px-2"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 2 }}
-        >
-          <span>Você agora tem uma agência que entrega </span>
-          {["SaaS", "sites", "landing pages", "apps", "marketplace", "vídeos", "locução", "chatbot", "dashboards"].map((word, i) => (
-            <motion.span
-              key={i}
-              className="text-primary font-semibold inline-block relative"
-              initial={{ opacity: 0, scale: 0.5, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ 
-                delay: 2.3 + i * 0.15, 
-                duration: 0.5, 
-                type: "spring", 
-                stiffness: 150 
-              }}
-              whileHover={{ 
-                scale: 1.15, 
-                textShadow: "0 0 20px hsl(145 80% 42% / 0.8)",
-                transition: { duration: 0.2 }
-              }}
-            >
-              {word}{i < 8 ? <span className="text-muted-foreground font-normal">, </span> : " "}
-            </motion.span>
-          ))}
-          <motion.span
-            initial={{ opacity: 0, filter: "blur(5px)" }}
-            animate={{ opacity: 1, filter: "blur(0px)" }}
-            transition={{ delay: 4, duration: 1 }}
-          >
-            com qualidade de empresa grande — mesmo que você esteja começando pequeno.
-          </motion.span>
-        </motion.div>
-
-        {/* CTA Buttons */}
-        <motion.div 
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
-        >
-          <a href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas." target="_blank" rel="noopener noreferrer" className="relative group">
-            <RayBorder>
-              <Button variant="hero3d" size="xl" className="relative z-10 !bg-gradient-to-b !from-[hsl(145,40%,22%)] !via-[hsl(145,45%,16%)] !to-[hsl(145,50%,12%)] !shadow-[0_6px_0_hsl(145_50%_8%),0_8px_25px_rgba(0,0,0,0.6),0_0_40px_hsl(145_80%_42%/0.4),0_0_80px_hsl(145_80%_42%/0.2)] w-full">
-                <span className="flex flex-col items-center leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
-                  <span className="uppercase font-black text-base text-orange-400 tracking-wider">⚡ Quero transformar ⚡</span>
-                  <span className="text-sm font-semibold text-white/90">minha ideia em lucro</span>
-                </span>
-              </Button>
-            </RayBorder>
-          </a>
-          <a href="#servicos">
-            <RayBorder>
-              <Button variant="heroOutline" size="xl" className="w-full">
-                <span className="flex flex-col items-center leading-tight">
-                  <span className="uppercase font-black">Ver nossos</span>
-                  <span className="text-sm font-medium">serviços</span>
-                </span>
-              </Button>
-            </RayBorder>
-          </a>
-        </motion.div>
-
-        {/* Portfolio Button */}
-        <motion.div 
-          className="mt-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.9 }}
-        >
-          <a href="/portfolio">
-            <RayBorder rounded="rounded-xl">
-              <Button variant="outline" size="lg" className="w-full">
-                <span className="uppercase font-bold">Ver Portfolio</span>
-              </Button>
-            </RayBorder>
-          </a>
-        </motion.div>
-
-        {/* Trust indicators with counter animation */}
-        <motion.div 
-          className="mt-8 sm:mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-8 max-w-2xl mx-auto"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1 }}
-        >
-          {stats.map((stat, index) => (
-            <motion.div 
-              key={index} 
-              className="text-center group"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 1 + index * 0.15 }}
-            >
-              <motion.div 
-                className="text-xl sm:text-3xl font-bold text-primary"
-                whileHover={{ scale: 1.15 }}
-              >
-                {stat.value}
-              </motion.div>
-              <div className="text-sm text-muted-foreground">{stat.label}</div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-
-      {/* Scroll indicator */}
-      <motion.div 
-        className="absolute bottom-20 left-1/2 -translate-x-1/2"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <div className="w-6 h-10 rounded-full border-2 border-primary/30 flex items-start justify-center p-2">
-          <motion.div 
-            className="w-1.5 h-2.5 bg-primary/60 rounded-full"
-            animate={{ y: [0, 12, 0], opacity: [1, 0.3, 1] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-          />
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .8 }} className="mt-14 flex items-center gap-4 text-[10px] uppercase tracking-[.24em] text-[#F5E9E1]/40">
+            <span className="h-px w-12 bg-[#B85A3A]/70" />
+            Do conceito à experiência
+          </motion.div>
         </div>
-      </motion.div>
 
-      {/* Bottom gradient line - animated */}
-      <div className="absolute bottom-0 left-0 right-0 neon-line-animated" />
+        <motion.div initial={{ opacity: 0, scale: .92, rotate: 3 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.1, delay: .25 }} className="krya-hero-art relative mx-auto aspect-square w-full max-w-[520px]">
+          <div className="krya-orbit krya-orbit-one" />
+          <div className="krya-orbit krya-orbit-two" />
+          <div className="krya-art-core">
+            <span className="krya-art-mark">K</span>
+            <span className="krya-art-caption">MAKE<br />IT<br /><i>matter.</i></span>
+          </div>
+          <div className="krya-art-chip krya-chip-top"><Sparkles size={14} /> DIGITAL CRAFT</div>
+          <div className="krya-art-chip krya-chip-bottom">IDEIA <span>→</span> IMPACTO</div>
+          <span className="krya-art-index">01 / 04</span>
+        </motion.div>
+      </div>
+
+      <div className="krya-marquee" aria-label="KRYA — estratégia, design, tecnologia e movimento">
+        <div className="krya-marquee-track">
+          {Array.from({ length: 4 }).map((_, i) => <span key={i}>ESTRATÉGIA <b>✳</b> DESIGN <b>✳</b> TECNOLOGIA <b>✳</b> MOVIMENTO <b>✳</b> EXPERIÊNCIAS DIGITAIS <b>✳</b></span>)}
+        </div>
+      </div>
     </section>
   );
 };
