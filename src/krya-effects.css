@@ -144,3 +144,43 @@ a[class*="bg-primary"]:hover::after { left: 125%; }
     main > section:not(#hero) { animation: none !important; }
   }
 }
+
+
+/* Subtle breathing pulse on interactive buttons */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+a.krya-primary-cta,
+a.krya-top-cta {
+  animation: krya-button-pulse 2.8s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform, box-shadow;
+}
+button:not(:disabled):hover,
+[role="button"]:not([aria-disabled="true"]):hover,
+a.krya-primary-cta:hover,
+a.krya-top-cta:hover,
+button:not(:disabled):focus-visible,
+[role="button"]:not([aria-disabled="true"]):focus-visible {
+  animation-play-state: paused;
+  transform: translateY(-2px) scale(1.025);
+  box-shadow: 0 0 0 3px #B85A3A25, 0 0 24px #B85A3A55;
+}
+@keyframes krya-button-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 #B85A3A00;
+  }
+  50% {
+    transform: scale(1.018);
+    box-shadow: 0 0 0 5px #B85A3A18, 0 0 18px #B85A3A30;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a.krya-primary-cta,
+  a.krya-top-cta {
+    animation: none !important;
+    will-change: auto;
+  }
+}
