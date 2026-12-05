@@ -56,18 +56,10 @@ body::before {
 .krya-marquee::after { right:0;background:linear-gradient(270deg,#120C0A,transparent); }
 .krya-marquee-track { will-change:transform; }
 
-/* Reveal-on-scroll where the browser supports scroll-driven timelines. */
-@supports (animation-timeline: view()) {
-  main > section:not(#hero) {
-    animation: krya-section-reveal linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 34%;
-  }
-}
-@keyframes krya-section-reveal {
-  from { opacity:.48; transform:translate3d(0,28px,0); filter:blur(3px); }
-  to { opacity:1; transform:translate3d(0,0,0); filter:blur(0); }
-}
+/* Section entrances are orchestrated by the shared Framer Motion
+   reveal components. Avoid a second scroll animation on the same transform
+   and opacity properties, which can cause flicker or competing motion. */
+main > section { scroll-margin-top: 5rem; }
 
 /* Tactile surfaces: restrained lift and copper light, no blanket animation. */
 section [class*="rounded-2xl"][class*="border"],
@@ -173,4 +165,22 @@ a:active, button:active { filter:brightness(1.08); }
 a:focus-visible, button:focus-visible { outline-color:var(--krya-sand); }
 @media(prefers-reduced-motion:reduce) {
   .krya-cursor-light { display:none!important; }
+}
+
+
+/* Mobile-first interaction tuning: keep touch targets stable and avoid
+   hover transforms being left in a latched state on touch devices. */
+@media (hover: none), (pointer: coarse) {
+  section [class*="rounded-2xl"][class*="border"],
+  section [class*="rounded-3xl"][class*="border"],
+  section [class*="rounded-xl"][class*="border"] {
+    transform: none;
+    transition: border-color .25s ease, box-shadow .25s ease;
+  }
+  section img { transform: none !important; }
+}
+@media (max-width: 760px) {
+  .krya-cursor-light { display: none; }
+  .krya-topbar { gap: .75rem; }
+  .krya-top-cta { white-space: nowrap; }
 }
