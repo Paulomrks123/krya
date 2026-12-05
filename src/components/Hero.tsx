@@ -1,10 +1,19 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { ArrowDownRight, ArrowUpRight, Sparkles } from "lucide-react";
 import kryaLogo from "@/assets/krya-logo.png";
 
 const Hero = () => {
+  const heroRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const { scrollYProgress: heroProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const artY = useTransform(heroProgress, [0, 1], [0, reduceMotion ? 0 : 105]);
+  const artRotate = useTransform(heroProgress, [0, 1], [0, reduceMotion ? 0 : -7]);
+  const artScale = useTransform(heroProgress, [0, 1], [1, reduceMotion ? 1 : 0.94]);
   return (
-    <section id="hero" className="krya-hero relative min-h-[92vh] overflow-hidden">
+    <section ref={heroRef} id="hero" className="krya-hero relative min-h-[92vh] overflow-hidden">
+      <motion.div aria-hidden="true" className="krya-scroll-progress fixed left-0 right-0 top-0 z-[100] h-[2px] origin-left bg-gradient-to-r from-[#522E21] via-[#DF9A73] to-[#B85A3A]" style={{ scaleX: scrollYProgress }} />
       <div className="krya-hero-grain" aria-hidden="true" />
       <header className="krya-topbar section-container relative z-20 flex items-center justify-between py-5 sm:py-7">
         <a href="#hero" aria-label="KRYA início" className="flex items-center gap-3">
@@ -55,7 +64,7 @@ const Hero = () => {
           </motion.div>
         </div>
 
-        <motion.div initial={{ opacity: 0, scale: .92, rotate: 3 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.1, delay: .25 }} className="krya-hero-art relative mx-auto aspect-square w-full max-w-[520px]">
+        <motion.div initial={{ opacity: 0, scale: .92, rotate: 3 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.1, delay: .25 }} style={{ y: artY, rotateZ: artRotate, scale: artScale }} className="krya-hero-art relative mx-auto aspect-square w-full max-w-[520px]">
           <div className="krya-orbit krya-orbit-one" />
           <div className="krya-orbit krya-orbit-two" />
           <div className="krya-art-core">
