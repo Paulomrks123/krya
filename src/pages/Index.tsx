@@ -1,3 +1,4 @@
+import CinematicAtmosphere from "@/components/CinematicAtmosphere";
 import Hero from "@/components/Hero";
 import PainPoints from "@/components/PainPoints";
 import Story from "@/components/Story";
@@ -21,6 +22,7 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 const Index = () => {
   return (
     <main className="min-h-screen bg-background pb-16">
+      <CinematicAtmosphere />
       <LanguageSwitcher />
       <Hero />
       <PainPoints />
