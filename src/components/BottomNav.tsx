@@ -40,7 +40,7 @@ const BottomNav = () => {
       transition={{ delay: 0.5, type: "spring", stiffness: 200 }}
       className="fixed bottom-0 left-0 right-0 z-50 bg-card border-t border-primary/20"
       style={{
-        boxShadow: "0 -4px 20px hsl(145 80% 42% / 0.1)",
+        boxShadow: "0 -4px 20px hsl(15 52% 47% / 0.18)",
       }}
     >
       <div className="flex items-center justify-around max-w-md mx-auto py-2">
@@ -55,7 +55,7 @@ const BottomNav = () => {
                   layoutId="nav-indicator"
                   className="absolute -top-2 w-8 h-0.5 bg-primary rounded-full"
                   style={{
-                    boxShadow: "0 0 8px hsl(145 80% 42% / 0.6)",
+                    boxShadow: "0 0 8px hsl(15 52% 47% / 0.7)",
                   }}
                 />
               )}
