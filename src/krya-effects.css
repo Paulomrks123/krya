@@ -146,3 +146,35 @@ input::placeholder,textarea::placeholder { color:#BFA99B!important; }
   *,*::before,*::after { animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important; }
   @supports (animation-timeline:view()) { main > section:not(#hero) { animation:none!important; } }
 }
+
+
+/* Pointer-reactive atmosphere: one soft GPU-composited light, desktop only. */
+.krya-cursor-light {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: .16;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle, #DF9A7330 0%, #B85A3A12 34%, transparent 70%);
+  will-change: transform;
+}
+@media (hover: none), (pointer: coarse), (max-width: 760px) {
+  .krya-cursor-light { display: none; }
+}
+/* Keep interactive content above the ambient light and avoid accidental stacking traps. */
+.krya-hero, main > section { position: relative; }
+.krya-hero > *, main > section > * { position: relative; }
+.krya-hero::before { content:""; position:absolute; inset:0; pointer-events:none; z-index:0; background:radial-gradient(ellipse at 50% 100%,#B85A3A0c,transparent 55%); }
+.krya-hero > .section-container, .krya-hero > header, .krya-hero > .krya-marquee { z-index:2; }
+
+/* Refined tap feedback and keyboard parity for all interactive surfaces. */
+a:active, button:active { filter:brightness(1.08); }
+a:focus-visible, button:focus-visible { outline-color:var(--krya-sand); }
+@media(prefers-reduced-motion:reduce) {
+  .krya-cursor-light { display:none!important; }
+}
