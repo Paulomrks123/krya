@@ -148,6 +148,7 @@ input::placeholder,textarea::placeholder { color:#BFA99B!important; }
 }
 
 
+
 /* Pointer-reactive atmosphere: one soft GPU-composited light, desktop only. */
 .krya-cursor-light {
   position: fixed;
@@ -166,11 +167,6 @@ input::placeholder,textarea::placeholder { color:#BFA99B!important; }
 @media (hover: none), (pointer: coarse), (max-width: 760px) {
   .krya-cursor-light { display: none; }
 }
-/* Keep interactive content above the ambient light and avoid accidental stacking traps. */
-.krya-hero, main > section { position: relative; }
-.krya-hero > *, main > section > * { position: relative; }
-.krya-hero::before { content:""; position:absolute; inset:0; pointer-events:none; z-index:0; background:radial-gradient(ellipse at 50% 100%,#B85A3A0c,transparent 55%); }
-.krya-hero > .section-container, .krya-hero > header, .krya-hero > .krya-marquee { z-index:2; }
 
 /* Refined tap feedback and keyboard parity for all interactive surfaces. */
 a:active, button:active { filter:brightness(1.08); }
