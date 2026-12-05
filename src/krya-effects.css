@@ -1,186 +1,148 @@
-/* KRYA — visual effects layer */
+/* KRYA — cinematic interaction system
+   Motion is GPU-friendly, content-first and reduced-motion aware. */
 :root {
+  --krya-ink: #120C0A;
+  --krya-deep: #261813;
+  --krya-brown: #522E21;
   --krya-copper: #B85A3A;
   --krya-sand: #DF9A73;
+  --krya-cream: #F5E9E1;
+  --krya-ease: cubic-bezier(.2,.8,.2,1);
 }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  background: var(--krya-ink);
+  color: var(--krya-cream);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+#root { isolation: isolate; }
+main { overflow: clip; }
+a, button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--krya-sand); outline-offset: 4px; }
+::selection { background: var(--krya-copper); color: #fff8f4; }
 
-/* Soft ambient light and fine grain, without changing the existing layout */
+/* Atmosphere: two restrained light fields, never blocks interaction. */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
-  opacity: .22;
   background:
-    radial-gradient(circle at 12% 18%, #B85A3A22, transparent 28rem),
-    radial-gradient(circle at 88% 68%, #DF9A7318, transparent 30rem);
-  animation: krya-ambient-drift 18s ease-in-out infinite alternate;
+    radial-gradient(ellipse at 8% 12%, #B85A3A12, transparent 34rem),
+    radial-gradient(ellipse at 92% 78%, #DF9A730b, transparent 38rem);
 }
-#root { position: relative; isolation: isolate; }
-main, header, footer { position: relative; }
+.krya-hero { isolation: isolate; background:
+  radial-gradient(ellipse at 76% 42%, #522E2148 0%, transparent 38%),
+  radial-gradient(ellipse at 18% 8%, #B85A3A14 0%, transparent 36%),
+  linear-gradient(135deg,#120C0A 0%,#1b100c 55%,#120C0A 100%); }
+.krya-hero::after {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background: linear-gradient(115deg,transparent 20%,#DF9A7308 48%,transparent 72%);
+  background-size: 220% 100%; animation: krya-light-sweep 13s ease-in-out infinite;
+}
+.krya-hero-grain { opacity:.10; mix-blend-mode:screen; }
+.krya-topbar { border-bottom:1px solid #DF9A7320; }
+.krya-display { text-wrap:balance; }
+.krya-display-accent { text-shadow:0 12px 48px #B85A3A28; }
+.krya-hero-art { perspective:1100px; transform-style:preserve-3d; }
+.krya-art-core { box-shadow:0 30px 90px #0008,0 0 90px #B85A3A22,inset 0 0 55px #120C0A; }
+.krya-orbit { box-shadow:0 0 24px #DF9A7310; }
+.krya-art-chip { box-shadow:0 14px 38px #0006; }
+.krya-marquee { position:relative; }
+.krya-marquee::before,.krya-marquee::after { content:"";position:absolute;top:0;bottom:0;width:9%;z-index:2;pointer-events:none; }
+.krya-marquee::before { left:0;background:linear-gradient(90deg,#120C0A,transparent); }
+.krya-marquee::after { right:0;background:linear-gradient(270deg,#120C0A,transparent); }
+.krya-marquee-track { will-change:transform; }
 
-/* Reveal sections smoothly as they enter the viewport */
+/* Reveal-on-scroll where the browser supports scroll-driven timelines. */
 @supports (animation-timeline: view()) {
   main > section:not(#hero) {
-    animation: krya-scroll-reveal linear both;
+    animation: krya-section-reveal linear both;
     animation-timeline: view();
-    animation-range: entry 0% entry 32%;
+    animation-range: entry 0% entry 34%;
   }
 }
-@keyframes krya-scroll-reveal {
-  from { opacity: .55; transform: translateY(24px); filter: blur(3px); }
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+@keyframes krya-section-reveal {
+  from { opacity:.48; transform:translate3d(0,28px,0); filter:blur(3px); }
+  to { opacity:1; transform:translate3d(0,0,0); filter:blur(0); }
 }
 
-/* Copper light sweep on interactive cards */
+/* Tactile surfaces: restrained lift and copper light, no blanket animation. */
 section [class*="rounded-2xl"][class*="border"],
 section [class*="rounded-3xl"][class*="border"],
 section [class*="rounded-xl"][class*="border"] {
-  position: relative;
-  isolation: isolate;
-  transition:
-    transform .45s cubic-bezier(.2,.8,.2,1),
-    border-color .45s ease,
-    box-shadow .45s ease,
-    background-color .45s ease;
+  transition: transform .5s var(--krya-ease), border-color .4s ease,
+    box-shadow .5s ease, background-color .4s ease;
+  transform-style:preserve-3d;
 }
-section [class*="rounded-2xl"][class*="border"]::after,
-section [class*="rounded-3xl"][class*="border"]::after,
-section [class*="rounded-xl"][class*="border"]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(115deg, transparent 20%, #DF9A7318 48%, transparent 72%);
-  transform: translateX(-55%);
-  transition: opacity .35s ease, transform .8s ease;
-  z-index: -1;
-}
-section [class*="rounded-2xl"][class*="border"]:hover::after,
-section [class*="rounded-3xl"][class*="border"]:hover::after,
-section [class*="rounded-xl"][class*="border"]:hover::after {
-  opacity: 1;
-  transform: translateX(0);
-}
-section [class*="rounded-2xl"][class*="border"]:hover,
-section [class*="rounded-3xl"][class*="border"]:hover,
-section [class*="rounded-xl"][class*="border"]:hover {
-  transform: translateY(-5px);
-  border-color: #DF9A7380;
-  box-shadow: 0 22px 58px #0007, 0 0 28px #B85A3A18;
-}
-
-/* Refined image movement */
-section img:not(.krya-logo) {
-  transition: transform .8s cubic-bezier(.2,.8,.2,1), filter .6s ease;
-}
-section a:hover img,
-section [role="button"]:hover img {
-  transform: scale(1.045);
-  filter: saturate(1.08) contrast(1.03);
-}
-
-/* Light streak across primary actions */
-.krya-primary-cta,
-.krya-top-cta,
-button[class*="bg-primary"],
-a[class*="bg-primary"] {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-.krya-primary-cta::after,
-.krya-top-cta::after,
-button[class*="bg-primary"]::after,
-a[class*="bg-primary"]::after {
-  content: "";
-  position: absolute;
-  inset: -80% auto -80% -45%;
-  width: 34%;
-  transform: rotate(22deg);
-  background: linear-gradient(90deg, transparent, #fff5, transparent);
-  transition: left .7s ease;
-  z-index: -1;
-}
-.krya-primary-cta:hover::after,
-.krya-top-cta:hover::after,
-button[class*="bg-primary"]:hover::after,
-a[class*="bg-primary"]:hover::after { left: 125%; }
-
-/* Gentle floating detail for the hero artwork */
-.krya-art-core { animation: krya-core-float 7s ease-in-out infinite; }
-.krya-art-chip { animation: krya-chip-float 6s ease-in-out infinite; }
-.krya-chip-bottom { animation-delay: -2.5s; }
-.krya-art-index { animation: krya-index-glow 4s ease-in-out infinite; }
-
-@keyframes krya-ambient-drift {
-  from { transform: translate3d(-1.5%, -1%, 0) scale(1); }
-  to { transform: translate3d(1.5%, 1%, 0) scale(1.04); }
-}
-@keyframes krya-core-float {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -9px; }
-}
-@keyframes krya-chip-float {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -6px; }
-}
-@keyframes krya-index-glow {
-  0%, 100% { opacity: .55; text-shadow: 0 0 0 #DF9A7300; }
-  50% { opacity: 1; text-shadow: 0 0 18px #DF9A7380; }
-}
-
-/* Respect device accessibility settings */
-@media (prefers-reduced-motion: reduce) {
-  body::before, .krya-art-core, .krya-art-chip, .krya-art-index { animation: none !important; }
-  section [class*="rounded-2xl"][class*="border"],
-  section [class*="rounded-3xl"][class*="border"],
-  section [class*="rounded-xl"][class*="border"],
-  section img { transition: none !important; }
-  @supports (animation-timeline: view()) {
-    main > section:not(#hero) { animation: none !important; }
+@media (hover:hover) and (pointer:fine) {
+  section [class*="rounded-2xl"][class*="border"]:hover,
+  section [class*="rounded-3xl"][class*="border"]:hover,
+  section [class*="rounded-xl"][class*="border"]:hover {
+    transform:translate3d(0,-6px,0) perspective(900px) rotateX(.35deg);
+    border-color:#DF9A7380;
+    box-shadow:0 24px 60px #0008,0 0 30px #B85A3A18;
+  }
+  section a:hover img, section [role="button"]:hover img {
+    transform:scale(1.045);
+    filter:saturate(1.08) contrast(1.04);
   }
 }
+section img { transition:transform .8s var(--krya-ease),filter .6s ease; }
+button, a { transition:color .28s ease,background-color .28s ease,border-color .28s ease,box-shadow .3s ease,transform .3s var(--krya-ease); }
+.krya-primary-cta,.krya-top-cta,.krya-secondary-cta { position:relative; isolation:isolate; overflow:hidden; }
+.krya-primary-cta::after,.krya-top-cta::after,.krya-secondary-cta::after {
+  content:"";position:absolute;inset:-80% auto -80% -55%;width:36%;
+  transform:rotate(22deg);background:linear-gradient(90deg,transparent,#fff5,transparent);
+  transition:left .75s var(--krya-ease);pointer-events:none;z-index:-1;
+}
+.krya-primary-cta:hover::after,.krya-top-cta:hover::after,.krya-secondary-cta:hover::after { left:130%; }
+.krya-primary-cta { box-shadow:0 10px 35px #B85A3A35; }
+.krya-primary-cta:hover { box-shadow:0 16px 42px #B85A3A48,0 0 0 1px #DF9A7350; }
+.krya-nav-link { position:relative; }
+.krya-nav-link::after { content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--krya-sand);transition:right .35s var(--krya-ease); }
+.krya-nav-link:hover::after { right:0; }
 
+/* Keep fixed navigation legible and safe around device cutouts. */
+.fixed.bottom-0 {
+  background:#160e0bf2!important;
+  border-color:#DF9A7330!important;
+  backdrop-filter:blur(18px) saturate(135%);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+input,textarea,select { background:#1b100c!important;border-color:#DF9A7340!important;color:#F5E9E1!important; }
+input::placeholder,textarea::placeholder { color:#BFA99B!important; }
+.text-primary,.text-accent { color:#DF9A73!important; }
+.bg-primary { background-color:#B85A3A!important; }
+.border-primary { border-color:#B85A3A!important; }
+.text-gradient { background:linear-gradient(110deg,#F5D8C7,#DF9A73 48%,#B85A3A);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent; }
+::-webkit-scrollbar { width:8px; }
+::-webkit-scrollbar-track { background:#120C0A; }
+::-webkit-scrollbar-thumb { background:#522E21;border-radius:99px; }
+::-webkit-scrollbar-thumb:hover { background:#B85A3A; }
 
-/* Subtle breathing pulse on interactive buttons */
-button:not(:disabled),
-[role="button"]:not([aria-disabled="true"]),
-a.krya-primary-cta,
-a.krya-top-cta {
-  animation: krya-button-pulse 2.8s ease-in-out infinite;
-  transform-origin: center;
-  will-change: transform, box-shadow;
+@keyframes krya-light-sweep { 0%,70%,100% { background-position:130% 0; } 85% { background-position:-30% 0; } }
+@keyframes krya-orbit { to { transform:rotate(332deg); } }
+@keyframes krya-marquee { to { transform:translateX(-50%); } }
+@keyframes krya-core-float { 0%,100% { translate:0 0; } 50% { translate:0 -10px; } }
+@keyframes krya-chip-float { 0%,100% { translate:0 0; } 50% { translate:0 -7px; } }
+.krya-art-core { animation:krya-core-float 7s ease-in-out infinite; }
+.krya-art-chip { animation:krya-chip-float 6s ease-in-out infinite; }
+.krya-chip-bottom { animation-delay:-2.5s; }
+@media(max-width:640px) {
+  .krya-hero { min-height:auto; }
+  .krya-hero-art { max-width:340px; }
+  .krya-art-mark { font-size:8rem; }
+  .krya-art-chip { font-size:8px;padding:8px 11px; }
+  .krya-top-cta { font-size:9px;padding:10px 12px; }
+  .krya-display { font-size:clamp(2.7rem,12vw,4.3rem); }
+  section:not(.krya-hero) { overflow:hidden; }
+  section:not(.krya-hero) .section-container { padding-left:1.15rem;padding-right:1.15rem; }
 }
-button:not(:disabled):hover,
-[role="button"]:not([aria-disabled="true"]):hover,
-a.krya-primary-cta:hover,
-a.krya-top-cta:hover,
-button:not(:disabled):focus-visible,
-[role="button"]:not([aria-disabled="true"]):focus-visible {
-  animation-play-state: paused;
-  transform: translateY(-2px) scale(1.025);
-  box-shadow: 0 0 0 3px #B85A3A25, 0 0 24px #B85A3A55;
-}
-@keyframes krya-button-pulse {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 #B85A3A00;
-  }
-  50% {
-    transform: scale(1.018);
-    box-shadow: 0 0 0 5px #B85A3A18, 0 0 18px #B85A3A30;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  button:not(:disabled),
-  [role="button"]:not([aria-disabled="true"]),
-  a.krya-primary-cta,
-  a.krya-top-cta {
-    animation: none !important;
-    will-change: auto;
-  }
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *,*::before,*::after { animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important; }
+  @supports (animation-timeline:view()) { main > section:not(#hero) { animation:none!important; } }
 }
