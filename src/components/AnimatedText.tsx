@@ -1,4 +1,4 @@
-import { motion, Variants, useInView } from "framer-motion";
+import { motion, Variants, useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
 
 interface AnimatedTextProps {
@@ -229,6 +229,12 @@ const AnimatedText = ({
   const variant = animationVariants[animation];
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const reduceMotion = useReducedMotion();
+
+  // Keep the complete text immediately available when the visitor requests less motion.
+  if (reduceMotion) {
+    return <span className={`inline ${className}`}>{text}</span>;
+  }
 
   const shouldAnimate = triggerOnScroll ? isInView : true;
 
