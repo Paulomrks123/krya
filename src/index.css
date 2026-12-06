@@ -770,3 +770,50 @@ footer .text-primary{color:#DF9A73!important}
 @media(min-width:1024px){section:not(.krya-hero){scroll-margin-top:2rem}section:not(.krya-hero) .section-container{max-width:1240px}}
 @media(max-width:640px){section:not(.krya-hero){overflow:hidden}section:not(.krya-hero) .section-container{padding-left:1.15rem;padding-right:1.15rem}section:not(.krya-hero) h2{line-height:1.08}section:not(.krya-hero) [class*="rounded-3xl"]{border-radius:1.25rem!important}.fixed.bottom-0{padding-bottom:env(safe-area-inset-bottom)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* KRYA — dark green button palette (buttons only) */
+:root {
+  --krya-button-green: #123B2A;
+  --krya-button-green-hover: #1B5038;
+  --krya-button-green-border: #326B4D;
+}
+button.bg-primary,
+a.bg-primary,
+button[class*="from-primary"],
+a[class*="from-primary"],
+button[class*="bg-gradient-primary"],
+a[class*="bg-gradient-primary"],
+.krya-primary-cta {
+  background: linear-gradient(135deg, #1B5038 0%, #123B2A 58%, #0B291D 100%) !important;
+  background-color: #123B2A !important;
+  background-image: linear-gradient(135deg, #1B5038 0%, #123B2A 58%, #0B291D 100%) !important;
+  color: #F4FFF8 !important;
+  border-color: #326B4D !important;
+  box-shadow: 0 8px 24px #071C13A8, inset 0 1px 0 #FFFFFF20 !important;
+}
+button.bg-primary:hover,
+a.bg-primary:hover,
+button[class*="from-primary"]:hover,
+a[class*="from-primary"]:hover,
+button[class*="bg-gradient-primary"]:hover,
+a[class*="bg-gradient-primary"]:hover,
+.krya-primary-cta:hover {
+  background: linear-gradient(135deg, #246646 0%, #174630 58%, #103524 100%) !important;
+  background-color: #174630 !important;
+  background-image: linear-gradient(135deg, #246646 0%, #174630 58%, #103524 100%) !important;
+  border-color: #4A8A66 !important;
+  box-shadow: 0 12px 30px #071C13C7, inset 0 1px 0 #FFFFFF28 !important;
+  filter: brightness(1.06);
+}
+button[class*="border-primary"],
+a[class*="border-primary"],
+.krya-secondary-cta {
+  border-color: #326B4D !important;
+}
+button[class*="border-primary"]:hover,
+a[class*="border-primary"]:hover,
+.krya-secondary-cta:hover {
+  border-color: #4A8A66 !important;
+  color: #B9E5C9 !important;
+}
