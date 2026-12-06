@@ -9,15 +9,15 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground font-semibold shadow-[0_0_25px_hsl(145_80%_42%/0.4)] hover:shadow-[0_0_35px_hsl(145_80%_42%/0.6)] hover:scale-105",
+        default: "bg-primary text-primary-foreground font-semibold shadow-[0_0_25px_#123B2A66] hover:shadow-[0_0_35px_#1B503899] hover:scale-105",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "border border-primary/50 bg-transparent text-primary hover:bg-primary/10 hover:border-primary hover:shadow-[0_0_20px_hsl(145_80%_42%/0.2)]",
+        outline: "border border-primary/50 bg-transparent text-primary hover:bg-primary/10 hover:border-primary hover:shadow-[0_0_20px_#123B2A33]",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-secondary hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        hero: "bg-gradient-to-r from-primary via-primary/90 to-primary/70 text-primary-foreground font-bold shadow-[0_0_30px_hsl(145_80%_42%/0.5)] hover:shadow-[0_0_45px_hsl(145_80%_42%/0.7)] hover:scale-105 before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-700 before:ease-in-out",
-        heroOutline: "border-2 border-primary bg-transparent text-primary hover:bg-primary/10 hover:scale-105 shadow-[0_0_20px_hsl(145_80%_42%/0.2)] hover:shadow-[0_0_30px_hsl(145_80%_42%/0.4)] before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-primary/20 before:to-transparent before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-700 before:ease-in-out",
-        hero3d: "bg-gradient-to-b from-primary/90 via-primary to-primary/70 text-primary-foreground font-bold border-b-4 border-primary/50 shadow-[0_6px_0_hsl(145_80%_30%),0_8px_20px_rgba(0,0,0,0.4),0_0_30px_hsl(145_80%_42%/0.4)] hover:translate-y-1 hover:shadow-[0_3px_0_hsl(145_80%_30%),0_4px_12px_rgba(0,0,0,0.3),0_0_25px_hsl(145_80%_42%/0.5)] active:translate-y-2 active:shadow-[0_0px_0_hsl(145_80%_30%),0_2px_6px_rgba(0,0,0,0.2),0_0_20px_hsl(145_80%_42%/0.3)] before:absolute before:inset-x-0 before:top-0 before:h-1/2 before:bg-gradient-to-b before:from-white/20 before:to-transparent before:rounded-t-xl",
+        hero: "bg-gradient-to-r from-primary via-primary/90 to-primary/70 text-primary-foreground font-bold shadow-[0_0_30px_#123B2A80] hover:shadow-[0_0_45px_#1B5038B3] hover:scale-105 before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-700 before:ease-in-out",
+        heroOutline: "border-2 border-primary bg-transparent text-primary hover:bg-primary/10 hover:scale-105 shadow-[0_0_20px_#123B2A33] hover:shadow-[0_0_30px_#123B2A66] before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-primary/20 before:to-transparent before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-700 before:ease-in-out",
+        hero3d: "bg-gradient-to-b from-primary/90 via-primary to-primary/70 text-primary-foreground font-bold border-b-4 border-primary/50 shadow-[0_6px_0_#0B291D,0_8px_20px_rgba(0,0,0,0.4),0_0_30px_#123B2A66] hover:translate-y-1 hover:shadow-[0_3px_0_#0B291D,0_4px_12px_rgba(0,0,0,0.3),0_0_25px_#123B2A80] active:translate-y-2 active:shadow-[0_0px_0_#0B291D,0_2px_6px_rgba(0,0,0,0.2),0_0_20px_#123B2A4D] before:absolute before:inset-x-0 before:top-0 before:h-1/2 before:bg-gradient-to-b before:from-white/20 before:to-transparent before:rounded-t-xl",
       },
       size: {
         default: "h-10 px-4 py-2",
